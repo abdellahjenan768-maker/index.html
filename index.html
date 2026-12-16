@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>بارتشي — الطابلة الجديدة والخصائص الكاملة</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}
+body{margin:0;padding:8px;font-family:system-ui,-apple-system,sans-serif;background:#070b14;color:#f8fafc}
+.app{max-width:560px;margin:0 auto}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:10px;margin-bottom:10px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.banner{background:linear-gradient(90deg,#291d06,#3f2c09,#291d06);border:1px solid #b45309;color:#fde68a;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;text-align:center;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;font-weight:800}
+.pills{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+button,select,input{border:none;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800}
+button,select{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
+.pill{background:#162038;color:#e2e8f0;border:1px solid #334155}.pill.on{background:#f59e0b;color:#090611;border-color:#f59e0b}
+.b-green{background:#16a34a;color:#fff}.b-red{background:#dc2626;color:#fff}.b-amber{background:#d97706;color:#090611}.b-purple{background:#7c3aed;color:#fff}.b-blue{background:#2563eb;color:#fff}.b-gray{background:#334155;color:#fff}
+.wallet{background:#090f1d;border:1px solid #1e293b;border-radius:12px;padding:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:12px}
+.bal{color:#4ade80;font-weight:900;font-size:14px}
+.agent{display:none;background:#0b1224;border:1px solid #8b5cf6;border-radius:12px;padding:10px;margin-bottom:8px}.agent.open{display:block}
+.ag-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:6px 0 8px;font-size:11px}
+.ag-stats div{background:#060a14;border:1px solid #1e293b;border-radius:8px;padding:6px}.ag-stats b{display:block;color:#fde047;font-size:13px;margin-top:2px}
+.ag-method,.ag-input{width:100%;background:#060a14;color:#fff;border:1px solid #6d28d9;margin-bottom:8px}
+.ag-topup-row{display:grid;grid-template-columns:1fr auto;gap:6px}.ag-topup-row .ag-input{margin-bottom:0}
+.ag-log{margin-top:8px;background:#060a14;border:1px solid #1e293b;border-radius:8px;padding:6px 8px;font-size:11px;color:#e2e8f0;max-height:90px;overflow-y:auto}
+.dice-stage{display:flex;justify-content:center;align-items:center;gap:10px;background:#090f1d;border:2px solid #eab308;border-radius:12px;padding:8px;margin-bottom:8px;cursor:pointer}
+.die{width:46px;height:46px;border-radius:10px;background:#f8fafc;color:#0f172a;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;user-select:none;border:3px solid transparent;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.die:not(.used){cursor:pointer}.die.selected{border-color:#22c55e;transform:translateY(-2px) scale(1.05)}.die.used{opacity:.3;cursor:not-allowed}
+.sum-box{background:#1a2542;color:#fde047;border:1px solid #475569;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:900}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.grid-3{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.msg{margin-top:7px;text-align:center;font-size:12px;color:#fde68a;min-height:18px;font-weight:700}
+
+.board-frame{background:#111827;padding:8px;border-radius:18px;border:1px solid #334155}
+.board{width:100%;aspect-ratio:1/1;background:#fffef7;border-radius:14px;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);overflow:hidden;border:2px solid #0f172a}
+.cell{border:.7px solid #94a3b8;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;position:relative;font-size:clamp(6px,1.6vw,8.5px);font-weight:900;color:#0f172a;background:#fffef7}
+.step-num{position:absolute;top:1px;left:2px;font-size:clamp(5px,1.3vw,7px);line-height:1;opacity:.82;pointer-events:none}
+.star-cell{background:#fef3c7}
+.star-cell::after{content:"★";font-size:clamp(8px,2vw,11px);color:#b45309}
+.start-red{background:#fca5a5;box-shadow:inset 0 0 0 1.5px #991b1b}
+.start-green{background:#86efac;box-shadow:inset 0 0 0 1.5px #166534}
+.start-yellow{background:#fde047;box-shadow:inset 0 0 0 1.5px #a16207}
+.start-blue{background:#93c5fd;box-shadow:inset 0 0 0 1.5px #1e40af}
+.lane-red{background:#ef4444;color:#fff}.lane-green{background:#22c55e;color:#fff}.lane-yellow{background:#facc15;color:#0f172a}.lane-blue{background:#3b82f6;color:#fff}
+
+.quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18%;padding:18%;border:1.5px solid #0f172a}
+.q-red{background:linear-gradient(135deg,#ef4444,#b91c1c);grid-column:1/span 6;grid-row:1/span 6}
+.q-green{background:linear-gradient(135deg,#22c55e,#15803d);grid-column:10/span 6;grid-row:1/span 6}
+.q-blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8);grid-column:1/span 6;grid-row:10/span 6}
+.q-yellow{background:linear-gradient(135deg,#facc15,#ca8a04);grid-column:10/span 6;grid-row:10/span 6}
+.slot{border-radius:999px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid rgba(15,23,42,.25);box-shadow:inset 0 2px 4px rgba(0,0,0,.22)}
+
+.center-box{grid-column:7/span 3;grid-row:7/span 3;background:conic-gradient(#22c55e 0deg 90deg,#facc15 90deg 180deg,#3b82f6 180deg 270deg,#ef4444 270deg 360deg);border:2px solid #0f172a;display:flex;align-items:center;justify-content:center}
+.center-lbl{background:rgba(15,23,42,.92);color:#fde68a;font-size:clamp(7px,1.8vw,10px);font-weight:900;padding:2px 6px;border-radius:999px}
+
+.pawn{width:80%;aspect-ratio:1/1;border-radius:999px;border:2px solid #fff;color:#fff;font-size:clamp(7px,2vw,10px);font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;z-index:4;box-shadow:0 2px 5px rgba(0,0,0,.55)}
+.p-red{background:#991b1b}.p-green{background:#166534}.p-blue{background:#1e40af}.p-yellow{background:#ca8a04;color:#0f172a}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="card">
+<div class="banner">🏆 الجائزة: 18 $ | الدخول: 3 $ | شحن 63 درهم (+5$) | سحب 10$ (100 درهم نيشان)</div>
+<div class="row">
+<div class="pills"><button id="micBtn" class="pill" onclick="toggleMic()">المايك: مطفي</button><button id="sndBtn" class="pill on" onclick="toggleSound()">الصوت: شغال</button></div>
+<div class="pills"><button id="m1v1" class="pill on" onclick="setMode('1v1')">1v1</button><button id="m4p" class="pill" onclick="setMode('4p')">4 لاعبين</button></div>
+</div>
+<div class="wallet">
+<div>الرصيد: <span id="balTxt" class="bal">0.00$</span></div>
+<div class="pills">
+<button class="b-green" onclick="doDeposit63()">شحن 63 درهم (+5$)</button>
+<button class="b-red" onclick="doWithdraw10()">سحب 10$ (100 درهم نيشان)</button>
+<button class="b-amber" onclick="doJoin()">طرح 3$</button>
+<button class="b-purple" onclick="toggleAgent()">تطبيق الوكيل</button>
+</div>
+</div>
+<div id="agentBox" class="agent">
+<div class="row" style="margin-bottom:6px"><span>تطبيق الوكيل — شحن USDT (الحد الأدنى 50 USDT)</span><button class="b-gray" onclick="toggleAgent()">إغلاق</button></div>
+<select id="agMethod" class="ag-method" onchange="setMethod()"><option value="USDT TRC20">USDT TRC20</option><option value="كاش بلوس (Cash Plus)">كاش بلوس (Cash Plus)</option><option value="التجاري وفاء بنك">التجاري وفاء بنك</option><option value="CIH Bank">CIH Bank</option><option value="البنك الشعبي">البنك الشعبي</option><option value="تعبئة Pay">تعبئة Pay</option><option value="MT Cash">MT Cash</option><option value="PayPal">PayPal</option></select>
+<div class="ag-topup-row"><input id="usdtAmt" type="number" min="50" step="1" value="50" class="ag-input" placeholder="مبلغ USDT (أقل شيء 50)"><button class="b-blue" onclick="agentDepositUsdt()">شحن رصيد الوكيل USDT</button></div>
+<div class="ag-stats"><div>رصيد الوكيل<b id="agUsdtTxt">0.00 USDT</b></div><div>أرباح الوكيل<b id="agCommTxt">0.00 درهم</b></div><div>العمليات<b id="agOpsTxt">0</b></div></div>
+<div class="grid-2"><button class="b-green" onclick="doDeposit63()">شحن لاعب 63 درهم (+5$)</button><button class="b-red" onclick="doWithdraw10()">تنفيذ سحب 10$ (100 درهم)</button></div>
+<button class="b-purple" style="width:100%" onclick="agentCollectComm()">تحصيل أرباح الوكيل</button>
+<div id="agLog" class="ag-log">سجل عمليات الوكيل يظهر هنا.</div>
+</div>
+<div class="row" style="margin-bottom:6px"><div id="turnTxt">الدور: أحمر</div><button class="pill" onclick="passTurn()">تمرير الدور</button></div>
+<div class="dice-stage" onclick="rollDice()"><div id="d1" class="die" onclick="selectDie(1,event)">-</div><div id="d2" class="die" onclick="selectDie(2,event)">-</div><div id="remTxt" class="sum-box">الباقي: -</div></div>
+<div class="grid-3"><button id="rollBtn" class="b-blue" onclick="rollDice()">رمي النردين</button><button id="exitFiveBtn" class="b-green" onclick="exitWithFive()">إخراج بالسانك 5</button><button class="b-gray" onclick="resetBoard()">إعادة</button></div>
+<div id="msgTxt" class="msg">ارمِ النردين — كليكي على النرد باش تختارو بوحدو، و5 يخرج البيدق.</div>
+</div>
+<div class="card"><div class="board-frame"><div id="board" class="board"></div></div></div>
+</div>
+<script>
+const MAIN_TRACK=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+const HOME_LANES={red:[[7,1],[7,2],[7,3],[7,4],[7,5]],green:[[1,7],[2,7],[3,7],[4,7],[5,7]],yellow:[[7,13],[7,12],[7,11],[7,10],[7,9]],blue:[[13,7],[12,7],[11,7],[10,7],[9,7]]};
+const SAFE_STARS=new Set(["6,1","1,8","8,13","13,6","2,6","6,12","12,8","8,2"]);
+const PLAYERS=[{key:"red",name:"أحمر",cls:"p-red",startCls:"start-red",qCls:"q-red",startIdx:0},{key:"green",name:"أخضر",cls:"p-green",startCls:"start-green",qCls:"q-green",startIdx:13},{key:"yellow",name:"أصفر",cls:"p-yellow",startCls:"start-yellow",qCls:"q-yellow",startIdx:26},{key:"blue",name:"أزرق",cls:"p-blue",startCls:"start-blue",qCls:"q-blue",startIdx:39}];
+const GOAL=57;
+let bal=0,agUsdt=0,agProfitMad=0,agOps=0,method="USDT TRC20",agLogs=[],mic=!1,snd=!0,mode="1v1",turn=0,d1=null,d2=null,used1=!1,used2=!1,selectedDie=null,pawns={};
+function initPawns(){pawns={};PLAYERS.forEach(p=>{pawns[p.key]=[0,0,0,0]})}
+function autoSelectDie(){if(d1===null){selectedDie=null;return}if(selectedDie===1&&!used1)return;if(selectedDie===2&&!used2)return;if(!used1)selectedDie=1;else if(!used2)selectedDie=2;else selectedDie=null}
+function selectDie(w,ev){if(ev)ev.stopPropagation();if(d1===null)return setMsg("ارمِ النردين أولاً");if(w===1&&!used1){selectedDie=1;playTone(680);setMsg("اخترت النرد الأول ("+d1+")")}else if(w===2&&!used2){selectedDie=2;playTone(720);setMsg("اخترت النرد الثاني ("+d2+")")}else setMsg("النرد غير متاح");render()}
+function addAgLog(t){agLogs.unshift(t);if(agLogs.length>15)agLogs.pop();document.getElementById("agLog").innerHTML=agLogs.map(x=>"<div>• "+x+"</div>").join("")}
+function setMethod(){method=document.getElementById("agMethod").value;setMsg("وسيلة الوكيل: "+method)}
+function syncMoney(){document.getElementById("balTxt").textContent=bal.toFixed(2)+"$";document.getElementById("agUsdtTxt").textContent=agUsdt.toFixed(2)+" USDT";document.getElementById("agCommTxt").textContent=agProfitMad.toFixed(2)+" درهم";document.getElementById("agOpsTxt").textContent=String(agOps)}
+function setMsg(t){document.getElementById("msgTxt").textContent=t}
+function playTone(f){if(!snd)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.08)}catch(e){}}
+function toggleMic(){mic=!mic;const b=document.getElementById("micBtn");b.textContent=mic?"المايك: شغال":"المايك: مطفي";b.classList.toggle("on",mic);setMsg(mic?"المايك شغال":"المايك مطفي")}
+function toggleSound(){snd=!snd;const b=document.getElementById("sndBtn");b.textContent=snd?"الصوت: شغال":"الصوت: مطفي";b.classList.toggle("on",snd)}
+function toggleAgent(){document.getElementById("agentBox").classList.toggle("open")}
+function agentDepositUsdt(){const v=parseFloat(document.getElementById("usdtAmt").value);if(isNaN(v)||v<50)return setMsg("الحد الأدنى 50 USDT");agUsdt+=v;agOps+=1;syncMoney();addAgLog("إيداع وكيل +"+v.toFixed(2)+" USDT");setMsg("تم شحن رصيد الوكيل بـ +"+v.toFixed(2)+" USDT")}
+function doDeposit63(){if(agUsdt<5)return setMsg("رصيد الوكيل غير كافٍ (يحتاج 5 USDT)");agUsdt-=5;bal+=5;agProfitMad+=1.5;agOps+=1;syncMoney();addAgLog("شحن 63 درهم → +5$ ["+method+"]");setMsg("تم شحن 63 درهم ووصل اللاعب +5$")}
+function doWithdraw10(){if(bal<10)return setMsg("السحب يكون بـ 10$ — رصيد اللاعب غير كافٍ");bal-=10;agProfitMad+=2;agOps+=1;syncMoney();addAgLog("سحب 10$ → 100 درهم ["+method+"]");setMsg("تم سحب 10$ (100 درهم نيشان)")}
+function doJoin(){if(bal<3)return setMsg("الرصيد غير كافٍ (3$)");bal-=3;syncMoney();resetBoard();addAgLog("دخول طرح 3$ ["+method+"]");setMsg("تم خصم 3$ وبدأ طرح جديد")}
+function agentCollectComm(){if(agProfitMad<=0)return setMsg("لا توجد أرباح لتحصيلها");const c=agProfitMad;agProfitMad=0;syncMoney();addAgLog("تحصيل أرباح: "+c.toFixed(2)+" درهم");setMsg("تم تحصيل "+c.toFixed(2)+" درهم")}
+function activePlayers(){return mode==="1v1"?[PLAYERS[0],PLAYERS[2]]:PLAYERS}
+function setMode(m){mode=m;document.getElementById("m1v1").classList.toggle("on",m==="1v1");document.getElementById("m4p").classList.toggle("on",m==="4p");resetBoard()}
+function resetBoard(){turn=0;d1=null;d2=null;used1=!1;used2=!1;selectedDie=null;initPawns();setMsg("ارمِ النردين للبدء");render()}
+function pawnCoord(p,s){if(s<=0)return null;if(s>=GOAL)return[7,7];if(s<=51)return MAIN_TRACK[(p.startIdx+(s-1))%MAIN_TRACK.length];return HOME_LANES[p.key][Math.min(s-52,4)]}
+function hasFive(){return(d1===5&&!used1)||(d2===5&&!used2)}
+function consumeFive(){if(selectedDie===1&&d1===5&&!used1){used1=!0;autoSelectDie();return!0}if(selectedDie===2&&d2===5&&!used2){used2=!0;autoSelectDie();return!0}if(d1===5&&!used1){used1=!0;autoSelectDie();return!0}if(d2===5&&!used2){used2=!0;autoSelectDie();return!0}return!1}
+function hasAnyMove(pl){if(d1===null)return!1;const arr=pawns[pl.key],f=hasFive(),rem=[];if(!used1)rem.push(d1);if(!used2)rem.push(d2);for(let i=0;i<4;i++){const s=arr[i];if(s===0&&f)return!0;if(s>=1&&s<GOAL&&rem.some(v=>s+v<=GOAL))return!0}return!1}
+function endTurn(note){const list=activePlayers(),isDouble=(d1!==null&&d1===d2);d1=null;d2=null;used1=!1;used2=!1;selectedDie=null;if(isDouble)setMsg("دوبل! رمية إضافية للاعب "+list[turn].name+(note?" — "+note:""));else{turn=(turn+1)%list.length;setMsg((note?note+" — ":"")+"الدور الموالي: "+list[turn].name)}render()}
+function passTurn(){const list=activePlayers();d1=null;d2=null;used1=!1;used2=!1;selectedDie=null;turn=(turn+1)%list.length;setMsg("الدور الآن: "+list[turn].name);render()}
+function afterStep(pl,note){if(used1&&used2)return endTurn(note);if(!hasAnyMove(pl))return endTurn(note?note+" (لا توجد حركة باقية)":"لا توجد حركة باقية");autoSelectDie();const left=selectedDie===1?d1:d2;setMsg((note?note+" — ":"")+"باقي نرد ("+left+")");render()}
+function exitWithFive(idx){const pl=activePlayers()[turn];if(!hasFive())return setMsg("خاص يطيح 5 باش تخرج بيدق");const arr=pawns[pl.key],ti=idx!==undefined?idx:arr.indexOf(0);if(ti===-1||arr[ti]>0)return setMsg("اختر بيدق داخل الدار");consumeFive();arr[ti]=1;playTone(540);afterStep(pl,"خرج بيدق "+pl.name)}
+function rollDice(){if(d1!==null&&(!used1||!used2))return setMsg("حرّك النردات الباقية أو ضغط «تمرير الدور»");d1=Math.floor(Math.random()*6)+1;d2=Math.floor(Math.random()*6)+1;used1=!1;used2=!1;selectedDie=1;playTone(620);const pl=activePlayers()[turn];if(!hasAnyMove(pl))return endTurn(pl.name+" طاح ("+d1+" و "+d2+") بلا حركة");if(hasFive()&&pawns[pl.key].every(s=>s===0))setMsg("جاك 5! خرج بيدق بالسانك 5");else setMsg(pl.name+": طاح ("+d1+" و "+d2+") — كليكي على البيدق");render()}
+function clickPawn(pObj,i){const list=activePlayers(),pl=list[turn];if(pObj.key!==pl.key)return setMsg("هذا البيدق تابع للاعب "+pObj.name);if(d1===null)return setMsg("ارمِ النردين أولاً");const arr=pawns[pl.key],s=arr[i];if(s===0)return exitWithFive(i);let mv=null;if(selectedDie===1&&!used1&&s+d1<=GOAL){used1=!0;mv=d1}else if(selectedDie===2&&!used2&&s+d2<=GOAL){used2=!0;mv=d2}else if(!used1&&s+d1<=GOAL){used1=!0;mv=d1}else if(!used2&&s+d2<=GOAL){used2=!0;mv=d2}if(mv===null)return setMsg("هاد البيدق ما يقدرش يتحرك بالنرد المختار");autoSelectDie();arr[i]=s+mv;const ns=arr[i];let note=pl.name+" مشى +"+mv;if(ns<=51){const k=pawnCoord(pl,ns).join(",");if(SAFE_STARS.has(k))note+=" ★";else list.forEach((other,oIdx)=>{if(oIdx===turn)return;pawns[other.key].forEach((os,pi)=>{if(os>=1&&os<=51&&pawnCoord(other,os).join(",")===k){pawns[other.key][pi]=0;note+=" وأكل بيدق "+other.name}})})}else if(ns<GOAL)note+=" في الممر النهائي";else note="بيدق "+pl.name+" وصل للوسط!";playTone(440);if(arr.every(x=>x===GOAL)){d1=null;d2=null;used1=!1;used2=!1;selectedDie=null;setMsg("مبروك! فاز اللاعب "+pl.name+"!");render();return}afterStep(pl,note)}
+function render(){const list=activePlayers(),pl=list[turn];autoSelectDie();document.getElementById("turnTxt").textContent="الدور: "+pl.name;const el1=document.getElementById("d1"),el2=document.getElementById("d2");el1.textContent=d1??"-";el2.textContent=d2??"-";el1.classList.toggle("used",used1);el2.classList.toggle("used",used2);el1.classList.toggle("selected",d1!==null&&!used1&&selectedDie===1);el2.classList.toggle("selected",d2!==null&&!used2&&selectedDie===2);const rem=[];if(d1!==null&&!used1)rem.push(d1);if(d2!==null&&!used2)rem.push(d2);document.getElementById("remTxt").textContent=rem.length?("الباقي: "+rem.join(" و ")):"الباقي: -";document.getElementById("rollBtn").disabled=(d1!==null&&(!used1||!used2));document.getElementById("exitFiveBtn").disabled=!hasFive();const board=document.getElementById("board");board.innerHTML="";const map={},startCoords={},numMap={};PLAYERS.forEach(p=>{const c=MAIN_TRACK[p.startIdx];startCoords[c[0]+","+c[1]]=p.startCls});MAIN_TRACK.forEach((coord,idx)=>{numMap[coord[0]+","+coord[1]]=idx+1});for(let r=0;r<15;r++)for(let c=0;c<15;c++){if((r<6&&c<6)||(r<6&&c>=9)||(r>=9&&c<6)||(r>=9&&c>=9)||(r>=6&&r<=8&&c>=6&&c<=8))continue;const div=document.createElement("div");div.className="cell";const k=r+","+c;if(r===7&&c>=1&&c<=5)div.classList.add("lane-red");if(c===7&&r>=1&&r<=5)div.classList.add("lane-green");if(r===7&&c>=9&&c<=13)div.classList.add("lane-yellow");if(c===7&&r>=9&&r<=13)div.classList.add("lane-blue");if(startCoords[k])div.classList.add(startCoords[k]);if(SAFE_STARS.has(k))div.classList.add("star-cell");if(numMap[k]){const ns=document.createElement("span");ns.className="step-num";ns.textContent=String(numMap[k]);div.appendChild(ns)}board.appendChild(div);map[k]=div}PLAYERS.forEach(pObj=>{const box=document.createElement("div");box.className="quad "+pObj.qCls;for(let i=0;i<4;i++){const sl=document.createElement("div");sl.className="slot";if(pawns[pObj.key][i]===0)sl.appendChild(makePawn(pObj,i));box.appendChild(sl)}board.appendChild(box)});const mid=document.createElement("div");mid.className="center-box";mid.innerHTML='<span class="center-lbl">الوسط</span>';board.appendChild(mid);list.forEach(pObj=>{pawns[pObj.key].forEach((s,i)=>{if(s<=0)return;const c=pawnCoord(pObj,s),target=map[c[0]+","+c[1]];if(target)target.appendChild(makePawn(pObj,i))})})}
+function makePawn(pObj,i){const pw=document.createElement("div");pw.className="pawn "+pObj.cls;pw.textContent=i+1;pw.onclick=e=>{e.stopPropagation();clickPawn(pObj,i)};return pw}
+initPawns();syncMoney();render();
+</script>
+</body>
+</html>
